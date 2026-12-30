@@ -37,7 +37,12 @@ function App() {
   }
 
   const exportPlan = () => {
-    alert('Floor plan exported as JSON!')
+    if (!rooms.length) return;
+    const sketch = rooms.map(({icon, ...room}) => room);
+    const url = URL.createObjectURL(new Blob([JSON.stringify({kind:'illustrative-floor-plan',notForConstruction:true,rooms:sketch},null,2)], {type:'application/json'}));
+    const link = document.createElement('a');
+    link.href = url; link.download = 'autoarch-sketch.json'; link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
   return (
@@ -55,7 +60,7 @@ function App() {
           >
             AutoArch
           </motion.h1>
-          <p className="text-gray-400 text-lg">AI-Powered Floor Plan Generator</p>
+          <p className="text-gray-400 text-lg">Illustrative Floor Plan Sketch Generator</p>
         </header>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
